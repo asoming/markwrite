@@ -10,3 +10,4 @@ output/playwright/
 src-tauri/gen/
 bin/
 docs/
+_site/

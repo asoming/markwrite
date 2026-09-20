@@ -1,72 +1,73 @@
-# Markwrite
+<p align="center"><img src="src-tauri/icons/128x128.png" width="80" alt="Markwrite"></p>
+<h1 align="center">墨页 · Markwrite</h1>
+<p align="center">文件在原处，修改看得见。<br>Your files, with changes you can see.</p>
+<p align="center"><a href="README.zh-CN.md">中文介绍</a> · <a href="README.en.md">English guide</a> · <a href="https://asoming.github.io/markwrite/">产品官网 / Website</a> · <a href="https://github.com/asoming/markwrite/releases/latest">下载 / Download</a> · <a href="https://github.com/asoming/markwrite/issues/new/choose">反馈 / Feedback</a></p>
+<p align="center"><a href="https://github.com/asoming/markwrite/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/asoming/markwrite?color=4b61db"></a> <a href="https://github.com/asoming/markwrite/actions/workflows/desktop.yml"><img alt="Desktop builds and tests" src="https://github.com/asoming/markwrite/actions/workflows/desktop.yml/badge.svg"></a> <img alt="Linux, Windows and macOS" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-52677a"> <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4b61db"></a></p>
 
-**文件在原处，修改看得见。**
+本地 Markdown 阅读与编辑工具，**双栏对照、文字差异与 Git 版本管理**放在同一个窗口。直接打开原文件，无需导入知识库或注册账号。
 
-**Your files, with changes you can see.**
+A local Markdown reader and editor with **split views, text differences, and Git version control** in one window. Open files where they live—no vault or account required.
 
-### [下载正式版 / Download for Linux, Windows & macOS](https://github.com/asoming/markwrite/releases/latest)
+## 下载 / Download
 
-| 系统 / System | 安装包 / Installer |
+| 系统 / System | v1.2.1 安装包 / Installer |
 | --- | --- |
-| macOS 14+ · Apple Silicon（M 系列） | [原生 ARM64 DMG](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_aarch64.dmg) |
-| macOS 14+ · Intel | [原生 x64 DMG](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_x64.dmg) |
-| Windows 10/11 · x64 | [安装程序 / Setup](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_x64-setup.exe) |
-| Linux · x86_64 | [Debian / Ubuntu](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_amd64.deb) · [便携包 / Portable](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_linux_x86_64.tar.gz) |
+| Windows 10/11 · x64 | [EXE](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_x64-setup.exe) |
+| macOS 14+ · Apple Silicon | [原生 ARM64 DMG / Native ARM64 DMG](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_aarch64.dmg) |
+| macOS 14+ · Intel | [原生 x64 DMG / Native x64 DMG](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_x64.dmg) |
+| Debian / Ubuntu · x86_64 | [DEB](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_amd64.deb) |
+| Linux · x86_64 | [便携包 / Portable tar.gz](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite_1.2.1_linux_x86_64.tar.gz) |
 
-Mac 包为 ad-hoc 签名，未完成 Apple Developer ID 公证；首次打开说明见[中文指南](README.zh-CN.md#macos-原生安装与操作)。 / Mac builds are ad-hoc signed, not Developer ID notarized; see the [Mac installation guide](README.en.md#native-macos-installation).
+[全部安装包与 SHA-256 / All installers and checksums](https://github.com/asoming/markwrite/releases/latest) · [中文安装说明](README.zh-CN.md#8-安装和更新) · [Installation guide](README.en.md#8-installation-and-updates)
 
-[中文功能介绍](README.zh-CN.md) · [English guide](README.en.md) · [发布记录 / Releases](https://github.com/asoming/markwrite/releases) · [反馈问题 / Issues](https://github.com/asoming/markwrite/issues/new/choose) · [MIT](LICENSE)
+Mac 包为 ad-hoc 签名，尚无 Apple Developer ID 公证；首次打开请参阅[中文说明](README.zh-CN.md#macos-原生安装与操作)。 / Mac builds are ad-hoc signed and not Apple Developer ID notarized; see the [first-launch guide](README.en.md#native-macos-installation).
 
-Markwrite（墨页）是一款本地 Markdown 阅读与编辑工具。直接打开磁盘文件，在同一个应用中阅读、排版、比较文字修改，并用 Git 管理版本。无需导入知识库或注册账号。
+![Markwrite 真实阅读界面与文件树 / The running app in reading mode with its file tree](screenshots/overview-zh-CN.png)
 
-Markwrite is a local Markdown reader and editor. Open files where they live, write and format text, compare revisions, and review Git changes in one application. No vault or account required.
+<a id="31-秒看操作--a-31-second-tour"></a>
+<details>
+<summary>31 秒真实操作 / 31-second tour：打开文件 → 双栏对照 → 文字差异 → Git 提交</summary>
 
-## 31 秒看操作 / A 31-second tour
+![原文件打开、同文分栏、文字差异与 Git 提交 / Open files, split views, text differences, and Git commits](screenshots/workflow-demo.gif)
 
-[![真实操作演示：原文件打开、同文分栏、文字差异与 Git 提交 / Real desktop demo: open files, split views, text differences, and Git commits](screenshots/workflow-demo.gif)](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite-quick-tour.mp4)
+[在官网播放 / Play on the website](https://asoming.github.io/markwrite/#demo) · [下载 MP4 / Download MP4](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite-quick-tour.mp4)
 
-**打开原文件 → 同文源码与阅读 → 双文逐字对照 → Git 审阅并提交。**
+Linux 桌面实录，中英字幕，无声。 / Recorded on Linux with Chinese and English captions, no audio.
 
-**Open a file → view source and reading side by side → compare text changes → review and commit with Git.**
+</details>
 
-[观看或下载 MP4 / Watch or download MP4](https://github.com/asoming/markwrite/releases/download/v1.2.1/Markwrite-quick-tour.mp4) · Linux 桌面实录，配中英字幕，无声；界面可能随版本调整。 / Recorded on Linux with Chinese and English captions, no audio; appearance may vary by version.
+## 从阅读到审阅 / From reading to review
 
-## 为技术文档整合的能力 / Built for technical documents
-
-| 能力 / Capability | 实际用途 / What you can do |
+| 功能 / Feature | 用途 / What you can do |
 | --- | --- |
-| **Git 版本管理 / Git version control** | 查看文件状态与差异，选择文件提交，逐块解决三方冲突。 / Review changes, commit selected files, and resolve three-way conflicts. |
-| **同一文档分栏 / One document, two panes** | 左右独立切换编辑、源码、阅读；修改实时同步，只保存一个文件。 / Independently switch each pane between editing, source and reading, with one shared file. |
-| **双文档与文字差异 / Dual documents and text differences** | 两边独立编辑、同步滚动；按行对齐并标出字级新增与删除。 / Edit both documents, link scrolling, and inspect aligned line and character changes. |
-| **原文件优先 / Original files first** | 双击打开任意 Markdown；默认阅读，文件树跟随父目录。 / Open Markdown anywhere in reading mode, with its parent folder tree. |
-| **可选择的 AI 助手 / Optional AI assistance** | 自带 API，测试连接，预览再接受修改；密钥可存系统凭据库。 / Bring your API, test connections, preview edits, and keep keys in the OS credential store. |
-| **可携带的文档 / Portable documents** | 相对图片、内嵌图片、文档附件 ZIP，以及 HTML / PDF / DOCX 导出。 / Relative or embedded images, attachment ZIPs, and HTML / PDF / DOCX export. |
+| **原文件优先 / Files first** | 双击任意 Markdown，默认只读浏览；文件树跟随父目录，不移动原文件。<br>Open Markdown anywhere in reading mode; keep its folder structure and relative images. |
+| **三种模式 / Three modes** | 阅读、可视化编辑与源码随时切换，排版不用记语法。<br>Switch between reading, visual editing, and source; format text with menus and buttons. |
+| **双栏与文字差异 / Split views and text diff** | 同一篇或两篇文档并排，两边独立切换三种模式；逐行对齐、逐字查看修改。<br>Compare one or two documents, choose each pane’s mode, and inspect line and character changes. |
+| **Git 版本管理 / Git version control** | 查看状态与差异，选择文件提交，逐块解决三方冲突。<br>Review changes, commit selected files, and resolve three-way conflicts. |
+| **技术文档 / Technical documents** | 代码块、Mermaid、公式、表格、脚注；相对或内嵌图片，HTML / PDF / DOCX 导出。<br>Code, diagrams, math, tables, footnotes, portable images, and document exports. |
+| **可选 AI 助手 / Optional AI assistant** | 自带 API，测试连接，预览并接受修改；密钥可保存在系统凭据库。<br>Bring your API, test connections, and review edits; optionally store keys in the OS credential store. |
 
-重点面向 README、技术方案、论文笔记和项目文档的本地审阅与版本管理。
+Git 功能需要本机安装 Git，面向本地审阅和提交，**不会自动 push**。本地阅读、编辑、对照与导出无需账号；AI、远程图片、发布和更新检查仅在主动使用时联网。
 
-Built around local review and version control for READMEs, technical plans, research notes, and project documentation.
+Git must be installed locally; review and commits **never automatically push**. Reading, editing, comparison, and export need no account. AI, remote images, publishing, and update checks connect only when requested.
 
-![文字差异：逐行对齐，逐字查看修改 / Aligned text differences](screenshots/text-diff-zh-CN.png)
+## 三步开始 / Get started
 
-## 选择你的语言 / Choose your guide
+1. **打开 / Open** — 安装后双击 `.md` 或从文件菜单打开，默认阅读，不导入库。 / Install and open a `.md` file in reading mode, without importing a vault.
+2. **切换 / Switch** — 使用右下角工具条或 `Ctrl/⌘ + 1 / 2 / 3` 切换编辑、源码、阅读；快捷键可自定义。 / Use the lower-right toolbar or `Ctrl/⌘ + 1 / 2 / 3` for editing, source, and reading; shortcuts are customizable.
+3. **对照 / Compare** — 从「视图」开启同文或双文对照，再从「工具 → Git 版本管理」审阅并提交。 / Open a same-document or two-document split from **View**, then review and commit under **Tools → Git version control**.
 
-- **[中文介绍](README.zh-CN.md)**：功能截图、安装、Git、对照、AI 接入与常见问题。
-- **[English guide](README.en.md)**: screenshots, installation, Git, comparisons, AI setup, and limitations.
+[中文完整指南](README.zh-CN.md) · [Full English guide](README.en.md) — 更多截图、操作、AI 接入与已知限制。 / More screenshots, workflows, AI setup, and known limitations.
 
-**平台 / Platforms:** Linux x86_64（Debian/Ubuntu `.deb`、便携包 / portable archive）；Windows 10/11 x64（安装程序 / installer）；macOS 14+（Apple Silicon / Intel 原生 `.dmg`）。
+## 反馈与参与 / Feedback and contributing
 
-**核心离线 / Offline core:** 本地阅读、编辑、Git 和附件处理不需要云账号。AI、远程图片、发布与更新检查仅在你主动使用时联网。 / Local reading, editing, Git, and attachments need no cloud account. AI, remote images, publishing, and update checks connect only when requested.
+- [报告问题 / Report a bug](https://github.com/asoming/markwrite/issues/new?template=bug_report.yml) · [功能建议 / Request a feature](https://github.com/asoming/markwrite/issues/new?template=feature_request.yml)
+- [开发与贡献指南 / Development and contributions](CONTRIBUTING.md) · [发行记录 / Release history](https://github.com/asoming/markwrite/releases)
 
-**技术栈 / Stack:** Tauri 2 · React · TypeScript · Rust · CodeMirror 6.
+技术栈 / Stack：Tauri 2 · React · TypeScript · Rust · CodeMirror 6.
 
-**源码版本 / Source version:** 1.2.1。已发布安装包以[最新发布页](https://github.com/asoming/markwrite/releases/latest)为准。 / See the latest release page for available installers.
+## 许可 / License
 
-## 参与和授权 / Contributing and license
+Markwrite 原创代码采用 [MIT 许可证](LICENSE)。第三方依赖、主题和字体保留各自许可证；见[主题](public/themes/NOTICE.txt)与[字体](public/fonts/NOTICE.txt)说明。
 
-遇到问题或有使用建议？使用[问题与功能建议表单](https://github.com/asoming/markwrite/issues/new/choose)。代码、翻译和文档贡献请看[贡献指南](CONTRIBUTING.md)。
-
-Use the [bug and feature request forms](https://github.com/asoming/markwrite/issues/new/choose) to share feedback. See [Contributing](CONTRIBUTING.md) for development, checks, and pull requests.
-
-Markwrite 原创代码采用 [MIT 许可证](LICENSE)。第三方依赖、主题和字体保留各自许可证；见[主题说明](public/themes/NOTICE.txt)与[字体说明](public/fonts/NOTICE.txt)。 / Original Markwrite code is MIT-licensed. Third-party dependencies, themes, and fonts retain their respective licenses; see the [theme](public/themes/NOTICE.txt) and [font](public/fonts/NOTICE.txt) notices.
-
-**macOS:** 使用 Cocoa 系统菜单、⌘ 快捷键、Finder 文件关联与 Keychain。Apple Silicon 与 Intel 分别提供原生安装包，无需 Rosetta。当前采用 ad-hoc 签名，未完成 Apple Developer ID 公证；首次打开可能需在系统隐私与安全性中确认。 / Native Cocoa menus, Command shortcuts, Finder associations, and Keychain. Separate native builds for Apple Silicon and Intel; no Rosetta required. Ad-hoc signed, not Developer ID notarized; macOS may require first-launch approval.
+Original Markwrite code is [MIT-licensed](LICENSE). Third-party dependencies, themes, and fonts retain their own licenses; see the [theme](public/themes/NOTICE.txt) and [font](public/fonts/NOTICE.txt) notices.

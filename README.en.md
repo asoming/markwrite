@@ -1,6 +1,6 @@
 # Markwrite · English guide
 
-[Download for Linux / Windows / macOS](https://github.com/asoming/markwrite/releases/latest) · [Overview](README.md) · [中文介绍](README.zh-CN.md)
+[Website and demo](https://asoming.github.io/markwrite/) · [Download for Linux / Windows / macOS](https://github.com/asoming/markwrite/releases/latest) · [Overview](README.md) · [中文介绍](README.zh-CN.md)
 
 Markwrite brings Markdown reading, visual formatting, document comparison, and Git version control into one desktop application. Your documents remain ordinary `.md` files in their original folders and repositories.
 

@@ -43,6 +43,16 @@ cargo test --manifest-path src-tauri/Cargo.toml --locked test_name
 
 Replace the example test path or `test_name` with the relevant target. Run the full suites with `npm test` and `cargo test --manifest-path src-tauri/Cargo.toml --locked`. CI builds and checks Linux, Windows, and both macOS architectures.
 
+## 产品网站 · Product website
+
+官网源码在 `site/`，无需安装前端依赖即可运行 `node site/build.mjs` 和 `node site/check.mjs`，生成目录为 `_site/`。预览可运行 `python3 -m http.server 8851 --directory _site`。英文位于根路径，中文位于 `/zh-CN/`；页面和静态资源都不依赖登录或浏览器端 API 请求。
+
+Website sources are in `site/`. Run `node site/build.mjs` and `node site/check.mjs` without installing frontend dependencies; output goes to `_site/`. Preview with `python3 -m http.server 8851 --directory _site`. English is at the root and Chinese at `/zh-CN/`.
+
+本地构建使用 `site/release.json` 作为下载信息快照。GitHub Pages 工作流在网站修改或发布 Release 后自动读取最新稳定版，再构建并发布；更新截图和演示后请检查相关文字、字幕及移动端布局。
+
+Local builds use the release snapshot in `site/release.json`. The Pages workflow reads the latest stable release when site files change or a release is published, then builds and deploys. Check copy, captions, and mobile layout after changing screenshots or the demo.
+
 ## 提交问题与 PR · Issues and pull requests
 
 - 描述问题、期望结果和复现步骤；附上 Markwrite 版本、系统版本和安装方式。界面改动可附截图。 / Include the problem, expected behavior, reproduction steps, Markwrite version, OS version, and installation method. Screenshots help with UI changes.

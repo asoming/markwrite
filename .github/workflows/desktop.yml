@@ -3,7 +3,7 @@ name: Desktop builds
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', 'README.md', 'README.zh-CN.md', 'README.en.md', 'screenshots/**']
+    paths-ignore: ['docs/**', 'README.md', 'README.zh-CN.md', 'README.en.md', 'screenshots/**', 'site/**', '.github/workflows/website.yml']
   pull_request:
   workflow_dispatch:
 

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00.000 --> 00:06.000
+Open a Markdown file from its original folder in reading mode.
+
+00:06.000 --> 00:13.000
+Show source and reading side by side; changes appear in both views.
+
+00:13.000 --> 00:21.000
+Compare two documents and review character-level differences.
+
+00:21.000 --> 00:31.000
+Review Git changes, select a file, enter a message, and commit locally.
