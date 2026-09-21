@@ -8,6 +8,8 @@ Markwrite brings Markdown reading, visual formatting, document comparison, and G
 
 ## A first look
 
+Practical tutorials: [Compare Markdown text](https://asoming.github.io/markwrite/guides/markdown-compare/) · [Review documents with Git](https://asoming.github.io/markwrite/guides/git-documents/) · [Set up a Linux Markdown viewer](https://asoming.github.io/markwrite/guides/linux-markdown-viewer/).
+
 ![Reading with the original folder tree](screenshots/overview-en.png)
 
 Double-click a Markdown file to open it in reading mode. The sidebar can follow its parent folder. Move the pointer near the bottom-right corner to reveal reading, editing, source, and focus controls. The sidebar shows “墨页 Markwrite”; window titles and desktop shortcuts use Markwrite.

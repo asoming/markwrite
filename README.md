@@ -61,10 +61,14 @@ Git must be installed locally; review and commits **never automatically push**. 
 
 ## 反馈与参与 / Feedback and contributing
 
+操作指南 / Practical guides：[Markdown 逐字对照](https://asoming.github.io/markwrite/zh-CN/guides/markdown-compare/) · [Git 文档管理](https://asoming.github.io/markwrite/zh-CN/guides/git-documents/) · [Linux 默认阅读器](https://asoming.github.io/markwrite/zh-CN/guides/linux-markdown-viewer/) · [English tutorials](https://asoming.github.io/markwrite/#guides)
+
 - [报告问题 / Report a bug](https://github.com/asoming/markwrite/issues/new?template=bug_report.yml) · [功能建议 / Request a feature](https://github.com/asoming/markwrite/issues/new?template=feature_request.yml)
 - [开发与贡献指南 / Development and contributions](CONTRIBUTING.md) · [发行记录 / Release history](https://github.com/asoming/markwrite/releases)
 
 技术栈 / Stack：Tauri 2 · React · TypeScript · Rust · CodeMirror 6.
+
+其他作品 / Also by the author：[日序 DeskPlan](https://github.com/asoming/deskplan) — 把文件和计划留在桌面上的本地规划工具。 / A local desktop planner for files and daily plans.
 
 ## 许可 / License
 

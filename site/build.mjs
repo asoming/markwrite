@@ -2,6 +2,8 @@ import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { languages } from './content.mjs';
+import { guides } from './guides.mjs';
+import { guidePath, renderGuide, renderGuideLinks } from './render-guides.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, '_site');
@@ -49,7 +51,7 @@ function render(t) {
 <a class="skip" href="#main">${t.skip}</a>
 <header class="header wrap">
   <a class="brand" href="${t.path ? './' : './'}"><img src="${assets}icon.png" width="38" height="38" alt=""><span>Markwrite <small>墨页</small></span></a>
-  <nav aria-label="${t.navLabel}"><a href="#features">${t.nav[0]}</a><a href="#demo">${t.nav[1]}</a><a href="#download">${t.nav[2]}</a><a href="${t.other}" hreflang="${t.lang === 'en' ? 'zh-CN' : 'en'}" lang="${t.lang === 'en' ? 'zh-CN' : 'en'}">${t.otherLabel}</a><a href="${repo}">GitHub <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="${t.navLabel}"><a href="#features">${t.nav[0]}</a><a href="#guides">${t.lang === 'en' ? 'Guides' : '操作指南'}</a><a href="#demo">${t.nav[1]}</a><a href="#download">${t.nav[2]}</a><a href="${t.other}" hreflang="${t.lang === 'en' ? 'zh-CN' : 'en'}" lang="${t.lang === 'en' ? 'zh-CN' : 'en'}">${t.otherLabel}</a><a href="${repo}">GitHub <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-title">
@@ -69,6 +71,7 @@ function render(t) {
     <div class="feature-heading"><p class="eyebrow">${t.featureEyebrow}</p><h2 id="features-title">${t.featureTitle}</h2><p>${t.featureIntro}</p><a class="text-link" href="${guide}">${t.guideLabel} <span aria-hidden="true">↗</span></a></div>
     <div class="feature-grid">${t.features.map(([heading, text]) => `<article><h3>${heading}</h3><p>${text}</p></article>`).join('')}<p class="extra">${t.extra}</p></div>
   </section>
+  ${renderGuideLinks(t, guides[t.lang])}
   <section id="demo" class="demo" aria-labelledby="demo-title"><div class="wrap">
     <div class="section-intro"><p class="eyebrow">${t.demoEyebrow}</p><h2 id="demo-title">${t.demoTitle}</h2><p>${t.demoText}</p></div>
     <video id="demo-video" controls playsinline preload="none" poster="${shot('same-document')}" width="1280" height="796" aria-label="${t.videoLabel}" aria-describedby="demo-note"><source src="${assets}demo.mp4" type="video/mp4"><track kind="captions" src="${assets}demo-${t.lang}.vtt" srclang="${t.lang}" label="${t.lang === 'en' ? 'English' : '中文'}"><a href="${assets}demo.mp4">${t.videoFallback}</a></video>
@@ -96,6 +99,11 @@ for (const t of Object.values(languages)) {
   const dir = path.join(out, t.path);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'index.html'), render(t));
+  for (const guide of guides[t.lang]) {
+    const guideDir = path.join(out, guidePath(t.lang, guide.slug));
+    await mkdir(guideDir, { recursive: true });
+    await writeFile(path.join(guideDir, 'index.html'), renderGuide(t, guide, guides[t.lang]));
+  }
   for (const [key] of t.shots) await cp(path.join(root, 'screenshots', `${key}-${t.lang}.png`), path.join(out, 'assets', `${key}-${t.lang}.png`));
 }
 for (const name of ['style.css','site.js']) await cp(path.join(root,'site',name), path.join(out,'assets',name));
@@ -104,7 +112,9 @@ await cp(path.join(root,'src-tauri/icons/128x128.png'),path.join(out,'assets/ico
 await cp(path.join(root,'public/mark.svg'),path.join(out,'assets/mark.svg'));
 await cp(path.join(root,'screenshots/social-preview.png'),path.join(out,'assets/social-preview.png'));
 await writeFile(path.join(out,'.nojekyll'),'');
-await writeFile(path.join(out,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
-await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(languages).map((t)=>`<url><loc>${base+t.path}</loc></url>`).join('')}</urlset>\n`);
+// A project-site robots.txt would be ignored: crawlers use the host root.
+// Submit this sitemap directly in Search Console for /markwrite/.
+const pagePaths = Object.values(languages).flatMap((t) => [t.path, ...guides[t.lang].map((guide) => guidePath(t.lang, guide.slug))]);
+await writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pagePaths.map((pagePath)=>`<url><loc>${base+pagePath}</loc></url>`).join('')}</urlset>\n`);
 await writeFile(path.join(out,'release.json'),JSON.stringify({version:release.tag_name,downloads},null,2)+'\n');
-console.log(`Built English and Chinese Markwrite pages for ${release.tag_name} in _site/`);
+console.log(`Built ${pagePaths.length} English and Chinese Markwrite pages for ${release.tag_name} in _site/`);

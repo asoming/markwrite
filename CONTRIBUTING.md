@@ -53,6 +53,14 @@ Website sources are in `site/`. Run `node site/build.mjs` and `node site/check.m
 
 Local builds use the release snapshot in `site/release.json`. The Pages workflow reads the latest stable release when site files change or a release is published, then builds and deploys. Check copy, captions, and mobile layout after changing screenshots or the demo.
 
+三篇场景教程的双语内容在 `site/guides.mjs`，布局在 `site/render-guides.mjs`。新增教程需同时提供两种语言、核对真实菜单路径和适用版本，并更新静态检查期望的页面数。`site/check.mjs` 检查全部八页的本地资源、锚点、语言互链、canonical 和站点地图。
+
+Bilingual tutorials live in `site/guides.mjs`; their layout is in `site/render-guides.mjs`. Keep both translations, actual menu paths, and the applicable app version in sync. Update the expected page count when adding guides. Static checks cover all eight pages, assets, anchors, language links, canonical URLs, and the sitemap.
+
+GitHub Pages 项目站位于 `/markwrite/`，子目录 `robots.txt` 不会作为站点根规则生效，因此不生成它。搜索收录需在 Search Console 验证 URL 前缀 `https://asoming.github.io/markwrite/`，提交 `https://asoming.github.io/markwrite/sitemap.xml`。没有完成账号验证与提交时，不应将状态标记为已收录。
+
+The project site is under `/markwrite/`, so it does not generate an ineffective subdirectory `robots.txt`. Verify the URL-prefix property in Search Console and submit the sitemap above. Building or deploying the sitemap does not mean the site has been submitted or indexed.
+
 ## 提交问题与 PR · Issues and pull requests
 
 - 描述问题、期望结果和复现步骤；附上 Markwrite 版本、系统版本和安装方式。界面改动可附截图。 / Include the problem, expected behavior, reproduction steps, Markwrite version, OS version, and installation method. Screenshots help with UI changes.

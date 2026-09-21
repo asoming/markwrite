@@ -8,6 +8,8 @@ Markwrite 把 Markdown 阅读、可视化排版、双文档审阅和 Git 版本�
 
 ## 先看效果
 
+操作教程：[Markdown 逐字对照](https://asoming.github.io/markwrite/zh-CN/guides/markdown-compare/) · [用 Git 管理文档](https://asoming.github.io/markwrite/zh-CN/guides/git-documents/) · [设置 Linux 默认 Markdown 阅读器](https://asoming.github.io/markwrite/zh-CN/guides/linux-markdown-viewer/)。
+
 ![阅读界面与文件树](screenshots/overview-zh-CN.png)
 
 双击磁盘上的 Markdown 默认进入阅读模式。左侧按需显示文件所在目录；右下角浮动工具条在鼠标靠近时出现，可切换阅读、编辑、源码和专注模式。侧栏显示「墨页 Markwrite」，窗口和桌面快捷方式统一使用 Markwrite。

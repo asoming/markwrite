@@ -1,7 +1,7 @@
 export const languages = {
   en: {
     lang: 'en', path: '', guide: 'README.en.md', other: 'zh-CN/', otherLabel: '中文',
-    title: 'Markwrite — Local Markdown, clear changes',
+    title: 'Markwrite — Markdown Editor & Viewer with Git and Split View',
     description: 'Read Markdown where it lives. Edit, compare documents side by side, and review changes with Git. A local-first desktop app for Linux, Windows and macOS.',
     skip: 'Skip to content', navLabel: 'Main navigation', nav: ['Features', 'Demo', 'Download'],
     eyebrow: 'A clear workspace for your technical documents.',
@@ -50,7 +50,7 @@ export const languages = {
   },
   'zh-CN': {
     lang: 'zh-CN', path: 'zh-CN/', guide: 'README.zh-CN.md', other: '../', otherLabel: 'English',
-    title: '墨页 Markwrite — 文件在原处，修改看得见',
+    title: '墨页 Markwrite — Markdown 阅读编辑器，支持 Git 与双栏对照',
     description: '在原位置阅读 Markdown，双栏对照每一次修改，用 Git 管理版本。支持 Linux、Windows 和 macOS 的本地 Markdown 阅读与编辑工具。',
     skip: '跳到内容', navLabel: '主导航', nav: ['了解功能', '操作演示', '下载'],
     eyebrow: '为技术文档，留一个清晰的窗口。',
